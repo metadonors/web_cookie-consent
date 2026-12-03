@@ -1,0 +1,22 @@
+{
+  "name": "@metadonors/consent",
+  "description": "Banner del consenso ai cookie dei siti Metadonors (sostituisce Cookiebot): Consent Mode v2, registro dei consensi",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./Consent.astro",
+    "./Consent.astro": "./Consent.astro",
+    "./server": "./server.js",
+    "./consent.js": "./consent.js"
+  },
+  "files": [
+    "Consent.astro",
+    "consent.js",
+    "server.js",
+    "server.d.ts"
+  ],
+  "peerDependencies": {
+    "astro": ">=5"
+  }
+}

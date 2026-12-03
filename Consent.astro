@@ -1,0 +1,27 @@
+---
+// Banner del consenso ai cookie. Va nel <head>, PRIMA dello snippet di GTM:
+// imposta Consent Mode v2 (tutto negato) e applica le scelte salvate prima che i tag partano.
+//
+//   <Consent config={{ site: 'metadonors.it', version: '1', cookieDomain: '.metadonors.it' }} />
+import code from './consent.js?raw';
+
+interface Props {
+  config?: {
+    site?: string;
+    version?: string;
+    cookieName?: string;
+    cookieDomain?: string;
+    expiryDays?: number;
+    endpoint?: string | false;
+    policyUrl?: string;
+    categories?: Array<'preferences' | 'analytics' | 'marketing'>;
+    floatingButton?: boolean;
+    colors?: { primary?: string; onPrimary?: string; accent?: string };
+    texts?: Record<string, string>;
+  };
+}
+const { config = {} } = Astro.props;
+// "<" escapato: il JSON non può chiudere il tag <script>
+const json = JSON.stringify(config).replace(/</g, '\\u003c');
+---
+<script is:inline set:html={`window.mtdConsentConfig=${json};\n${code}`} />
