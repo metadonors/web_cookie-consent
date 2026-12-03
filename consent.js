@@ -123,9 +123,16 @@
 
   var saved = readCookie();
   var current = saved ? choicesOf(saved) : null;
+  // eventi per i trigger di GTM: mtd_consent_update e, per i container nati con Cookiebot,
+  // cookie_consent_update (stesso nome dell'evento di Cookiebot, i trigger esistenti restano validi)
+  function pushEvents() {
+    w.dataLayer.push({ event: 'mtd_consent_update', mtd_consent: current });
+    w.dataLayer.push({ event: 'cookie_consent_update', mtd_consent: current });
+  }
+
   if (current) {
     w.gtag('consent', 'update', googleState(current));
-    w.dataLayer.push({ event: 'mtd_consent_update', mtd_consent: current });
+    pushEvents();
   }
 
   // ---------- 2. salvataggio della scelta ----------
@@ -198,7 +205,7 @@
     saved = v;
     current = choicesOf(v);
     w.gtag('consent', 'update', googleState(current));
-    w.dataLayer.push({ event: 'mtd_consent_update', mtd_consent: current });
+    pushEvents();
     log(v, action);
     activateTemplates();
     listeners.forEach(function (fn) {

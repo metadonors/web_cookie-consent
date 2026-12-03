@@ -31,7 +31,7 @@ export const POST = handler;
 export const OPTIONS = handler;
 ```
 
-In GTM: mettere in pausa o eliminare il tag Cookiebot. I tag non Google (es. Meta Pixel) devono avere in "Impostazioni consenso" il consenso aggiuntivo `ad_storage`. In alternativa si può usare come trigger l'evento `mtd_consent_update`.
+In GTM: mettere in pausa o eliminare il tag Cookiebot. I tag non Google (es. Meta Pixel) devono avere in "Impostazioni consenso" il consenso aggiuntivo `ad_storage`. Eventi nel dataLayer a ogni caricamento con una scelta salvata e a ogni nuova scelta: `mtd_consent_update` e `cookie_consent_update` (lo stesso di Cookiebot, così i trigger dei container esistenti funzionano senza modifiche). Prima della scelta nessun evento: i tag legati a questi trigger non partono.
 
 ## Sito non Astro (Circle, app)
 
