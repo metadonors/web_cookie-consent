@@ -1,7 +1,7 @@
 {
   "name": "@metadonors/consent",
   "description": "Banner del consenso ai cookie dei siti Metadonors (sostituisce Cookiebot): Consent Mode v2, registro dei consensi",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "exports": {

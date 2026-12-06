@@ -52,9 +52,11 @@ Il sito che ospita l'endpoint deve elencare l'origine in `allowedOrigins`.
 | `expiryDays` | 180 | |
 | `endpoint` | `/api/consent` | `false` per non registrare |
 | `policyUrl` | `/cookie-policy/` | |
-| `categories` | `['analytics','marketing']` | aggiungere `preferences` se servono |
+| `categories` | `['analytics','marketing']` | solo quelle usate dal sito: il testo del banner cambia di conseguenza |
 | `floatingButton` | `true` | |
+| `lang` | `<html lang>` | `it`, `en`, `fr`, `es` |
+| `marketingVendors` | `'Meta'` | es. `'Meta, LinkedIn'`: compare nel banner e nel pannello |
 | `colors` | blu `#293d52`, giallo `#F8C014` | |
-| `texts` | italiano | sovrascrive le singole stringhe |
+| `texts` | per lingua | sovrascrive le singole stringhe |
 
 API nel browser: `mtdConsent.get()`, `mtdConsent.open()`, `mtdConsent.onChange(fn)`.

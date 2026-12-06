@@ -16,6 +16,8 @@ interface Props {
     policyUrl?: string;
     categories?: Array<'preferences' | 'analytics' | 'marketing'>;
     floatingButton?: boolean;
+    lang?: 'it' | 'en' | 'fr' | 'es' | string;
+    marketingVendors?: string;
     colors?: { primary?: string; onPrimary?: string; accent?: string };
     texts?: Record<string, string>;
   };

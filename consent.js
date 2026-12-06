@@ -34,39 +34,126 @@
     // pulsante fisso in basso a sinistra per riaprire le preferenze
     floatingButton: true,
     colors: { primary: '#293d52', onPrimary: '#ffffff', accent: '#F8C014' },
+    // lingua dei testi (it, en, fr, es); vuota = <html lang>
+    lang: '',
+    // chi c'è dietro la categoria marketing, citato nel banner e nel pannello
+    marketingVendors: 'Meta',
     texts: {},
   };
 
-  var TEXTS = {
-    title: 'Cookie e privacy',
-    body:
-      'Usiamo cookie tecnici, necessari al funzionamento del sito. Con il tuo consenso usiamo anche cookie ' +
-      'di statistica e di marketing, nostri e di terze parti (Google, Meta), per misurare le visite e le campagne. ' +
-      'Chiudendo il banner con la X restano attivi solo i cookie tecnici. Puoi cambiare idea in ogni momento.',
-    policy: 'Cookie policy',
-    accept: 'Accetta tutti',
-    reject: 'Rifiuta',
-    customize: 'Personalizza',
-    save: 'Salva le scelte',
-    close: 'Chiudi: accetto solo i cookie tecnici',
-    prefsTitle: 'Preferenze cookie',
-    floating: 'Preferenze cookie',
-    necessary: 'Necessari',
-    necessaryDesc: 'Servono al funzionamento del sito e a ricordare le tue scelte.',
-    analytics: 'Statistica',
-    analyticsDesc: 'Google Analytics: misura in forma aggregata come viene usato il sito.',
-    marketing: 'Marketing',
-    marketingDesc: 'Meta Pixel e servizi simili: misurano le campagne e mostrano annunci pertinenti.',
-    preferences: 'Preferenze',
-    preferencesDesc: 'Ricordano impostazioni come la lingua o il tema.',
-    always: 'Sempre attivi',
+  // testi per lingua: la lingua viene da config.lang o da <html lang>
+  var I18N = {
+    it: {
+      title: 'Cookie e privacy',
+      bodyBase: 'Usiamo cookie tecnici, necessari al funzionamento del sito.',
+      bodyAnalytics: 'Con il tuo consenso usiamo anche cookie di statistica di terze parti (Google Analytics) per misurare le visite in forma aggregata.',
+      bodyBoth: 'Con il tuo consenso usiamo anche cookie di statistica e di marketing di terze parti ({vendors}) per misurare le visite e le campagne.',
+      bodyEnd: 'Chiudendo il banner con la X restano attivi solo i cookie tecnici. Puoi cambiare idea in ogni momento.',
+      policy: 'Cookie policy',
+      accept: 'Accetta tutti',
+      reject: 'Rifiuta',
+      customize: 'Personalizza',
+      save: 'Salva le scelte',
+      close: 'Chiudi: accetto solo i cookie tecnici',
+      prefsTitle: 'Preferenze cookie',
+      floating: 'Preferenze cookie',
+      necessary: 'Necessari',
+      necessaryDesc: 'Servono al funzionamento del sito e a ricordare le tue scelte.',
+      analytics: 'Statistica',
+      analyticsDesc: 'Google Analytics: misura in forma aggregata come viene usato il sito.',
+      marketing: 'Marketing',
+      marketingDesc: '{vendors}: misurano le campagne e mostrano annunci pertinenti.',
+      preferences: 'Preferenze',
+      preferencesDesc: 'Ricordano impostazioni come la lingua o il tema.',
+      always: 'Sempre attivi',
+    },
+    en: {
+      title: 'Cookies and privacy',
+      bodyBase: 'We use technical cookies that the website needs to work.',
+      bodyAnalytics: 'With your consent we also use third-party statistics cookies (Google Analytics) to measure visits in aggregate form.',
+      bodyBoth: 'With your consent we also use third-party statistics and marketing cookies ({vendors}) to measure visits and campaigns.',
+      bodyEnd: 'If you close the banner with the X, only technical cookies stay active. You can change your mind at any time.',
+      policy: 'Cookie policy',
+      accept: 'Accept all',
+      reject: 'Reject',
+      customize: 'Customise',
+      save: 'Save choices',
+      close: 'Close: technical cookies only',
+      prefsTitle: 'Cookie preferences',
+      floating: 'Cookie preferences',
+      necessary: 'Necessary',
+      necessaryDesc: 'Needed for the website to work and to remember your choices.',
+      analytics: 'Statistics',
+      analyticsDesc: 'Google Analytics: measures in aggregate form how the website is used.',
+      marketing: 'Marketing',
+      marketingDesc: '{vendors}: measure campaigns and show relevant ads.',
+      preferences: 'Preferences',
+      preferencesDesc: 'Remember settings such as language or theme.',
+      always: 'Always active',
+    },
+    fr: {
+      title: 'Cookies et confidentialité',
+      bodyBase: 'Nous utilisons des cookies techniques, nécessaires au fonctionnement du site.',
+      bodyAnalytics: 'Avec votre consentement, nous utilisons aussi des cookies de statistiques de tiers (Google Analytics) pour mesurer les visites de façon agrégée.',
+      bodyBoth: 'Avec votre consentement, nous utilisons aussi des cookies de statistiques et de marketing de tiers ({vendors}) pour mesurer les visites et les campagnes.',
+      bodyEnd: 'Si vous fermez le bandeau avec le X, seuls les cookies techniques restent actifs. Vous pouvez changer d’avis à tout moment.',
+      policy: 'Politique de cookies',
+      accept: 'Tout accepter',
+      reject: 'Refuser',
+      customize: 'Personnaliser',
+      save: 'Enregistrer mes choix',
+      close: 'Fermer : cookies techniques uniquement',
+      prefsTitle: 'Préférences cookies',
+      floating: 'Préférences cookies',
+      necessary: 'Nécessaires',
+      necessaryDesc: 'Indispensables au fonctionnement du site et pour mémoriser vos choix.',
+      analytics: 'Statistiques',
+      analyticsDesc: 'Google Analytics : mesure de façon agrégée l’utilisation du site.',
+      marketing: 'Marketing',
+      marketingDesc: '{vendors} : mesurent les campagnes et affichent des annonces pertinentes.',
+      preferences: 'Préférences',
+      preferencesDesc: 'Mémorisent des réglages comme la langue ou le thème.',
+      always: 'Toujours actifs',
+    },
+    es: {
+      title: 'Cookies y privacidad',
+      bodyBase: 'Usamos cookies técnicas, necesarias para el funcionamiento del sitio.',
+      bodyAnalytics: 'Con tu consentimiento usamos también cookies de estadística de terceros (Google Analytics) para medir las visitas de forma agregada.',
+      bodyBoth: 'Con tu consentimiento usamos también cookies de estadística y de marketing de terceros ({vendors}) para medir las visitas y las campañas.',
+      bodyEnd: 'Si cierras el banner con la X, solo quedan activas las cookies técnicas. Puedes cambiar de opinión en cualquier momento.',
+      policy: 'Política de cookies',
+      accept: 'Aceptar todo',
+      reject: 'Rechazar',
+      customize: 'Personalizar',
+      save: 'Guardar mis opciones',
+      close: 'Cerrar: solo cookies técnicas',
+      prefsTitle: 'Preferencias de cookies',
+      floating: 'Preferencias de cookies',
+      necessary: 'Necesarias',
+      necessaryDesc: 'Necesarias para el funcionamiento del sitio y para recordar tus opciones.',
+      analytics: 'Estadística',
+      analyticsDesc: 'Google Analytics: mide de forma agregada cómo se usa el sitio.',
+      marketing: 'Marketing',
+      marketingDesc: '{vendors}: miden las campañas y muestran anuncios relevantes.',
+      preferences: 'Preferencias',
+      preferencesDesc: 'Recuerdan ajustes como el idioma o el tema.',
+      always: 'Siempre activas',
+    },
   };
 
   var user = w.mtdConsentConfig || {};
   var cfg = {};
   for (var k in DEFAULTS) cfg[k] = user[k] !== undefined ? user[k] : DEFAULTS[k];
+  var lang = String(cfg.lang || d.documentElement.lang || 'it').slice(0, 2).toLowerCase();
+  var base = I18N[lang] || I18N.it;
+  var vendors = cfg.marketingVendors || 'Meta';
   var t = {};
-  for (var k2 in TEXTS) t[k2] = (user.texts && user.texts[k2]) || TEXTS[k2];
+  for (var k2 in base) t[k2] = base[k2].replace('{vendors}', k2 === 'bodyBoth' ? 'Google, ' + vendors : vendors);
+  // testo del banner: cita solo le categorie attive sul sito
+  var hasMkt = cfg.categories.indexOf('marketing') >= 0;
+  var hasAn = cfg.categories.indexOf('analytics') >= 0;
+  t.body = [t.bodyBase, hasMkt ? t.bodyBoth : hasAn ? t.bodyAnalytics : '', t.bodyEnd].filter(Boolean).join(' ');
+  for (var k4 in user.texts || {}) t[k4] = user.texts[k4];
   var colors = {};
   for (var k3 in DEFAULTS.colors) colors[k3] = (user.colors && user.colors[k3]) || DEFAULTS.colors[k3];
 
@@ -456,6 +543,7 @@
     open: openPrefs,
     onChange: function (fn) { listeners.push(fn); },
     config: cfg,
+    texts: t,
   };
 
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init);
